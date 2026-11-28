@@ -100,25 +100,24 @@ Ubicado en la carpeta **[`kelvaroq/`](./kelvaroq)**.
 
 El juego original de Xbox solo reconoce mando (`GameInput`). Los motores **`VIctory-NVIDIA`** y **`Vice-Tay`** en este repositorio tienen compilado un traductor de **Teclado + Mouse → Mando Xbox Series** con dos modos inteligentes para que puedas usar **`W/A/S/D` tanto para caminar como para manejar vehículos**:
 
-- 🚶 **`[MODO: A PIE]`**: `W/A/S/D` mueve al personaje (Stick Izquierdo).
-- 🚗 **`[MODO: AUTO]`**: `W` acelera progresivamente (`RT`), `S` frena y da marcha atrás (`LT`), `A/D` dobla la dirección (Stick Izquierdo), `Espacio` es freno de mano (`RB`) y `H` toca bocina (`L3`).
+- 🚶 **`[MODO: A PIE]` (`Bloq Mayús` Apagado)**: `W/A/S/D` mueve al personaje (Stick Izquierdo), `Espacio` corre/salta (`A`), `Click Izquierdo` dispara (`RT`) y `Click Derecho` apunta (`LT`).
+- 🚗 **`[MODO: AUTO]` (`Bloq Mayús` Encendido o tecla `G`)**: `W/A/S/D` mantiene el Stick Izquierdo activo y **además** `W` acelera (`RT`), `S` frena y da marcha atrás (`LT`), `A/D` dobla la dirección y `Espacio` actúa como freno de mano (`RB`).
 
 > 🔄 **¿Cómo cambia entre Modo A Pie y Modo Auto?**
-> - **Automáticamente:** Cada vez que presionás **`F`** o **`Y`** para subir o bajar de un auto.
-> - **Manualmente:** Si en algún momento presionaste `F` lejos de un auto o en una cinemática y querés alternar el modo a mano, tocá **`G`** o **`Bloq Mayús` (`Caps Lock`)**.
+> - Tocando **`Bloq Mayús` (`Caps Lock`)** (sincronizado directamente con la lucecita LED de tu teclado) o la tecla **`G`**.
+> - `W/A/S/D` **nunca** se desconecta del Stick Izquierdo, por lo que jamás te vas a quedar sin poder caminar a pie.
 > - Podés ver en qué modo estás en todo momento en la **barra de título de la ventana** o en el panel de **`F3`** (`[MODO: A PIE]` o `[MODO: AUTO]`).
 
 ### Tabla de Controles:
 
 | Acción en el Juego | Tecla / Botón de Mouse | Botón de Xbox equivalente |
 | :--- | :--- | :--- |
-| **Caminar / Moverse** *(en Modo A Pie)* | **`W` / `A` / `S` / `D`** | Stick Izquierdo (`X` / `Y`) |
-| **Manejar Vehículo** *(en Modo Auto)* | **`W`** (Acelerar), **`S`** (Frenar/Reversa), **`A` / `D`** (Doblar) | `RT` (Acelerar), `LT` (Frenar), Stick Izq `X` |
-| **Subir / Bajar del Vehículo** *(cambia de modo auto.)* | **`F`** o **`Y`** | Botón **`Y`** + Cambio Automático A Pie/Auto |
-| **Cambiar Manualmente Modo A Pie ↔ Modo Auto** | **`G`** o **`Bloq Mayús` (`Caps Lock`)** | Alterna `MODO: A PIE` ↔ `MODO: AUTO` |
-| **Correr / Saltar (A Pie) o Freno de Mano (en Auto)** | **`Espacio`** | Botón **`A`** (A Pie) / **`RB`** (en Auto) |
-| **Mirar atrás (A Pie) o Bocina (en Auto)** | **`H`** (también **`V`** para mirar atrás) | **`R3`** (A Pie) / **`L3`** (en Auto) |
-| **Sigilo (A Pie) o Inclinar Auto/Moto (en Auto)** | **`Shift Izq`** (Adelante) / **`Ctrl Izq`** (Atrás) | **`L3`** (A Pie) / Stick Izq `Y` (en Auto) |
+| **Moverse Siempre (`W` / `A` / `S` / `D`)** | **`W` / `A` / `S` / `D`** *(nunca se desconecta del Stick Izq)* | Stick Izquierdo (`X` / `Y`) |
+| **Activar / Desactivar Modo Auto (`W/S` Acelera/Frena)** | **`Bloq Mayús` (`Caps Lock`)** *(o tecla **`G`**)* | Luz prendida = `W` suma `RT`, `S` suma `LT`, `Espacio` = `RB` |
+| **Subir / Bajar del Vehículo** | **`F`** o **`Y`** | Botón **`Y`** |
+| **Correr / Saltar (A Pie) o Freno de Mano (en Auto)** | **`Espacio`** *(o `E` para freno de mano siempre)* | Botón **`A`** (A Pie) / **`RB`** (en Auto) |
+| **Sigilo (A Pie) o Bocina / Claxon (en Auto)** | **`Shift Izquierdo`** | **`L3`** (Stick Izquierdo Click) |
+| **Mirar hacia atrás** | **`V`** | **`R3`** (Stick Derecho Click) |
 | **Mover la Cámara / Apuntar** | **Mover el Mouse** *(o `I`/`J`/`K`/`L`)* | Stick Derecho |
 | **Liberar / Bloquear el Cursor del Mouse** | **`F8`** o **Click Central del Mouse (Rueda)** | Captura / Libera el cursor de Windows |
 | **Disparar / Golpear** | **Click Izquierdo del Mouse** | Gatillo Derecho (`RT`) |

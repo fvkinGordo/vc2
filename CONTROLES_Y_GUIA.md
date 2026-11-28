@@ -14,13 +14,12 @@ El juego de Xbox originalmente solo escucha al mando (`GameInput`), por lo que c
 
 | Acción en el Juego | Tecla / Botón de Mouse | Botón de Xbox equivalente |
 | :--- | :--- | :--- |
-| **Moverse A Pie** *(Modo A Pie)* | **`W` / `A` / `S` / `D`** | Stick Izquierdo (`X` / `Y`) |
-| **Conducir Auto** *(Modo Auto)* | **`W`** (Acelerar), **`S`** (Frenar / Marcha atrás), **`A` / `D`** (Doblar) | `RT` (Acelerar), `LT` (Frenar), Stick Izq `X` |
-| **Subir / Bajar del Vehículo** *(cambia automático entre Modo A Pie y Auto)* | **`F`** o **`Y`** | Botón **`Y`** + Auto-Switch `WASD` |
-| **Cambiar Manualmente entre Modo A Pie y Modo Auto** | **`G`** o **`Bloq Mayús (Caps Lock)`** | Toggle `MODO: A PIE` ↔ `MODO: AUTO` |
-| **Freno de Mano (en Auto) / Correr y Saltar (A Pie)** | **`Espacio`** | **`RB`** (en Auto) / **`A`** (A Pie) |
-| **Bocina del Auto (en Auto) / Mirar atrás (A Pie)** | **`H`** | **`L3`** (en Auto) / **`R3`** (A Pie) |
-| **Inclinar Auto en el aire / Moto (en Auto) o Sigilo (A Pie)** | **`Shift Izq`** (Adelante) / **`Ctrl Izq`** (Atrás) | Stick Izq `Y` (en Auto) / `L3` (A Pie) |
+| **Moverse Siempre (`W` / `A` / `S` / `D`)** | **`W` / `A` / `S` / `D`** *(nunca se desconecta del Stick Izq)* | Stick Izquierdo (`X` / `Y`) |
+| **Activar / Desactivar Modo Auto (`W/S` Acelera/Frena)** | **`Bloq Mayús (Caps Lock)`** *(o tecla **`G`**)* | Luz prendida = `W` suma `RT`, `S` suma `LT`, `Espacio` = `RB` |
+| **Subir / Bajar del Vehículo** | **`F`** *(o `Y`)* | Botón **`Y`** |
+| **Freno de Mano (con `Bloq Mayús` ON) / Correr y Saltar (OFF)** | **`Espacio`** *(o `E` siempre)* | **`RB`** (en Modo Auto) / **`A`** (en Modo A Pie) |
+| **Sigilo (A Pie) / Bocina del Auto (En Auto)** | **`Shift Izquierdo`** | **`L3`** (Stick Izquierdo Click) |
+| **Mirar hacia atrás** | **`V`** | **`R3`** (Stick Derecho Click) |
 | **Mover la Cámara / Apuntar** | **Mover el Mouse** *(o `I`/`J`/`K`/`L`)* | Stick Derecho |
 | **Liberar / Bloquear el Cursor del Mouse** | **`F8`** o **Click Central del Mouse (Rueda)** | Toggle Mouse Capture |
 | **Disparar / Golpear** | **Click Izquierdo del Mouse** | Gatillo Derecho (`RT`) |

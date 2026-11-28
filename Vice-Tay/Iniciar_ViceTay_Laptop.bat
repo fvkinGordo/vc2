@@ -4,15 +4,15 @@ cd /d "%~dp0"
 echo ============================================================================
 echo   GTA 6 - Vice-Tay (Perfil Laptop RTX 4050 6GB + DLSS + Teclado y Mouse)
 echo ============================================================================
-echo   [Controles Teclado + Mouse (A Pie y En Auto)]:
-echo   - Moverse A Pie / Conducir Auto: W / A / S / D
-echo     * A Pie: W/A/S/D camina, Espacio corre/salta, Click Izq dispara, Click Der apunta
-echo     * En Auto: W acelera, S frena/marcha atras, A/D dobla, Espacio freno de mano, H bocina
-echo   - Subir / Bajar del Auto (cambia automatico entre Modo A Pie y Auto): F o Y
-echo   - Cambiar Manualmente entre Modo A Pie y Modo Auto: G o Bloq Mayus (Caps Lock)
+echo   [Controles Teclado + Mouse (Opcion B - Bloq Mayus)]:
+echo   - W / A / S / D: SIEMPRE mueve el Stick Izquierdo (camina a pie y dobla el auto)
+echo   - Bloq Mayus APAGADO (Modo A Pie):
+echo     * W/A/S/D camina, Espacio corre/salta, Click Izq dispara, Click Der apunta
+echo   - Bloq Mayus ENCENDIDO (o tecla G - Modo Auto):
+echo     * W acelera (RT), S frena/marcha atras (LT), A/D dobla, Espacio freno de mano (RB)
+echo   - Subir / Bajar del Auto: F  ^|  Bocina / Sigilo: Shift Izquierdo
 echo   - Camara:  Mover el Mouse (F8 o Click Central libera/bloquea el cursor)
-echo   - Recargar / Accion (X):     R o X
-echo   - Agacharse / Volver (B):    C o Backspace
+echo   - Recargar / Soltar (X):     R   ^|  Agacharse / Volver (B): C o Backspace
 echo   - Rueda de Armas / Cubrirse (LB / RB): Q / E
 echo   - Panel de FPS: F3  ^|  Pantalla Completa: F11 o Alt+Enter
 echo ============================================================================

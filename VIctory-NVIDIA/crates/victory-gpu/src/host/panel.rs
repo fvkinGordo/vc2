@@ -195,10 +195,10 @@ fn text(c: &[f64; COUNTERS], ms: f64, worst: f64, cost: f64, host: &Host) -> Vec
         format!("VRAM {:.1}/{:.1} GB  SHARED {:.1}", gb(used), gb(budget), gb(shared)),
         if crate::DRIVING_MODE.load(Ordering::Relaxed) {
             let _ = cost;
-            "MODO: AUTO (WASD CONDUCE / G CAMBIA)".to_owned()
+            "MODO: AUTO (BLOQ MAYUS: W/S ACELERA)".to_owned()
         } else {
             let _ = cost;
-            "MODO: A PIE (WASD CAMINA / F-G AUTO)".to_owned()
+            "MODO: A PIE (BLOQ MAYUS PARA AUTO)".to_owned()
         },
     ]
 }

@@ -69,27 +69,26 @@ const POLL: Duration = Duration::from_millis(8);
 
 /// The keyboard's stand-in gamepad (virtual key, button); README lists it.
 /// Sticks: W/A/S/D left, I/J/K/L right; triggers Z/RMB and C/LMB.
-const FALLBACK_BUTTONS: [(u8, u32); 20] = [
-    (0x1B, MENU), // Esc
-    (0x09, VIEW), // Tab
-    (0x0D, A),    // Enter
-    (0x20, A),    // Space -> A (Sprint / Jump / Confirm)
-    (0x08, B),    // Backspace -> B
-    (0x43, B),    // C -> B (Crouch / Reload / Cancel)
+const FALLBACK_BUTTONS: [(u8, u32); 19] = [
+    (0x1B, MENU),           // Esc -> Menu / Pausa
+    (0x09, VIEW),           // Tab -> Cambiar Camara
+    (0x0D, A),              // Enter -> Confirmar (A)
+    (0x20, A),              // Espacio -> Correr / Saltar (A a pie, RB Freno de mano en Modo Auto)
+    (0x08, B),              // Backspace -> Volver (B)
+    (0x43, B),              // C -> Agacharse / Golpear / Volver (B)
     (b'X', X),
-    (b'R', X),    // R -> X (Reload / Action)
+    (b'R', X),              // R -> Recargar / Soltar (X)
     (b'Y', Y),
-    (b'F', Y),    // F -> Y (Enter/Exit Vehicle)
-    (0x26, UP),   // arrows
+    (b'F', Y),              // F -> Subir / Bajar del vehiculo (Y)
+    (0x26, UP),             // Flechas -> Cruceta (D-Pad)
     (0x28, DOWN),
     (0x25, LEFT),
     (0x27, RIGHT),
-    (b'Q', LEFT_SHOULDER),  // Q -> LB (Weapon Wheel / Cover)
-    (b'E', RIGHT_SHOULDER), // E -> RB (Interact / Handbrake)
-    (0xA0, LEFT_STICK),     // Left Shift -> L3
-    (0xA2, LEFT_STICK),     // Left Ctrl -> L3
-    (b'V', RIGHT_STICK),    // V -> R3 (Look behind / Stealth)
-    (b'H', RIGHT_STICK),
+    (b'Q', LEFT_SHOULDER),  // Q -> LB (Rueda de Armas / Radio)
+    (b'E', RIGHT_SHOULDER), // E -> RB (Cubrirse / Freno de Mano)
+    (0xA0, LEFT_STICK),     // Shift Izquierdo -> L3 (Sigilo / Bocina en auto)
+    (0xA2, LEFT_STICK),     // Ctrl Izquierdo -> L3
+    (b'V', RIGHT_STICK),    // V -> R3 (Mirar atras)
 ];
 
 /// A gamepad reading: triggers 0 to 1, sticks -1 to 1 (up positive).
@@ -190,88 +189,61 @@ fn mouse_camera_stick(prev: (f32, f32), dx: i32, dy: i32, sens: f32) -> ((f32, f
 
 fn fallback(keys: &[KeyState]) -> PadState {
     use std::sync::atomic::AtomicBool;
-    static INITIALIZED: AtomicBool = AtomicBool::new(false);
-    static F_HELD: AtomicBool = AtomicBool::new(false);
-    static G_HELD: AtomicBool = AtomicBool::new(false);
-    static LAST_F_TOGGLE_US: AtomicU64 = AtomicU64::new(0);
+    #[cfg(windows)]
+    use windows_sys::Win32::UI::Input::KeyboardAndMouse::GetKeyState;
 
-    if !INITIALIZED.swap(true, Ordering::Relaxed) {
-        let start_driving = std::env::var_os("VICTORY_DRIVE_MODE").is_some_and(|v| v == "1");
-        victory_gpu::DRIVING_MODE.store(start_driving, Ordering::Relaxed);
-    }
+    static G_FLIP: AtomicBool = AtomicBool::new(false);
+    static G_HELD: AtomicBool = AtomicBool::new(false);
 
     let has = |vk: u8| keys.iter().any(|k| k.virtual_key == vk);
     let on = |vk: u8| if has(vk) { 1.0 } else { 0.0 };
 
-    // Pressing F or Y (Enter/Exit Vehicle) automatically switches between On-Foot and Car Mode
-    // with a 1.5s cooldown so rapid double-taps while opening a car door don't toggle twice.
-    let f_down = has(b'F') || has(b'Y');
-    let f_was = F_HELD.swap(f_down, Ordering::Relaxed);
-    if f_down && !f_was {
-        let t = now();
-        let last = LAST_F_TOGGLE_US.load(Ordering::Relaxed);
-        if last == 0 || t.saturating_sub(last) >= 1_500_000 {
-            LAST_F_TOGGLE_US.store(t, Ordering::Relaxed);
-            let next = !victory_gpu::DRIVING_MODE.load(Ordering::Relaxed);
-            victory_gpu::DRIVING_MODE.store(next, Ordering::Relaxed);
-            tracing::info!(driving_mode = next, "WASD driving mode toggled automatically via F/Y (Enter/Exit Vehicle)");
-        }
-    }
-
-    // Pressing G or Caps Lock (0x14) manually switches between On-Foot and Car Mode anytime.
-    let g_down = has(b'G') || has(0x14);
+    // G allows toggling the mode even without Caps Lock; Caps Lock LED state (VK_CAPITAL = 0x14)
+    // directly toggles between On-Foot (LED off) and Car Mode (LED on).
+    let g_down = has(b'G');
     let g_was = G_HELD.swap(g_down, Ordering::Relaxed);
     if g_down && !g_was {
-        let next = !victory_gpu::DRIVING_MODE.load(Ordering::Relaxed);
-        victory_gpu::DRIVING_MODE.store(next, Ordering::Relaxed);
-        tracing::info!(driving_mode = next, "WASD driving mode toggled manually via G / Caps Lock");
+        let next = !G_FLIP.load(Ordering::Relaxed);
+        G_FLIP.store(next, Ordering::Relaxed);
     }
 
-    let driving = victory_gpu::DRIVING_MODE.load(Ordering::Relaxed);
+    #[cfg(windows)]
+    let caps_on = (unsafe { GetKeyState(0x14) } & 1) != 0;
+    #[cfg(not(windows))]
+    let caps_on = has(0x14);
+
+    let driving = caps_on ^ G_FLIP.load(Ordering::Relaxed);
+    let prev = victory_gpu::DRIVING_MODE.swap(driving, Ordering::Relaxed);
+    if prev != driving {
+        tracing::info!(driving_mode = driving, "WASD mode changed (Caps Lock / G)");
+    }
+
     let mut buttons = FALLBACK_BUTTONS
         .iter()
         .filter(|(vk, _)| has(*vk))
         .fold(0, |all, (_, bit)| all | bit);
 
-    if driving {
-        // In Car Mode:
-        // - W accelerates (RT), S brakes/reverses (LT), A/D steers (left_x).
-        // - Space is Handbrake (RB) instead of A (Enter still presses A for menus).
-        // - H is Horn (L3 / LEFT_STICK) instead of R3.
-        // - Left Shift / Left Ctrl tilt vehicle/bike forward/backward in air (left_y).
+    // W/A/S/D ALWAYS drives the Left Stick (left_x, left_y) so the character can NEVER get stuck
+    // unable to walk on foot. When Caps Lock (or G) is active (Modo Auto), W also presses RT
+    // (accelerate), S also presses LT (brake/reverse), and Space presses RB (handbrake).
+    let (left_trigger, right_trigger) = if driving {
         if has(0x20) && !has(0x0D) {
             buttons &= !A;
             buttons |= RIGHT_SHOULDER;
         }
-        if has(b'H') {
-            buttons &= !RIGHT_STICK;
-            buttons |= LEFT_STICK;
-        }
-        if has(0xA0) || has(0xA2) {
-            buttons &= !LEFT_STICK;
-        }
-        PadState {
-            buttons,
-            left_trigger: on(b'S'),
-            right_trigger: on(b'W'),
-            left_x: on(b'D') - on(b'A'),
-            left_y: on(0xA0) - on(0xA2),
-            right_x: on(b'L') - on(b'J'),
-            right_y: on(b'I') - on(b'K'),
-        }
+        (on(b'S'), on(b'W'))
     } else {
-        // In On-Foot Mode:
-        // - W/A/S/D moves the character (left_x, left_y).
-        // - C only crouches/cancels (B), never triggers RT.
-        PadState {
-            buttons,
-            left_trigger: 0.0,
-            right_trigger: 0.0,
-            left_x: on(b'D') - on(b'A'),
-            left_y: on(b'W') - on(b'S'),
-            right_x: on(b'L') - on(b'J'),
-            right_y: on(b'I') - on(b'K'),
-        }
+        (0.0, 0.0)
+    };
+
+    PadState {
+        buttons,
+        left_trigger,
+        right_trigger,
+        left_x: on(b'D') - on(b'A'),
+        left_y: on(b'W') - on(b'S'),
+        right_x: on(b'L') - on(b'J'),
+        right_y: on(b'I') - on(b'K'),
     }
 }
 
