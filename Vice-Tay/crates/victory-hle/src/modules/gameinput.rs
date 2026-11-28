@@ -176,24 +176,79 @@ fn mouse_camera_stick(prev: (f32, f32), dx: i32, dy: i32, sens: f32) -> ((f32, f
 }
 
 fn fallback(keys: &[KeyState]) -> PadState {
-    let on = |vk: u8| {
-        if keys.iter().any(|k| k.virtual_key == vk) {
-            1.0
-        } else {
-            0.0
+    use std::sync::atomic::AtomicBool;
+    static DRIVING_MODE: AtomicBool = AtomicBool::new(false);
+    static INITIALIZED: AtomicBool = AtomicBool::new(false);
+    static F_HELD: AtomicBool = AtomicBool::new(false);
+    static G_HELD: AtomicBool = AtomicBool::new(false);
+    static LAST_F_TOGGLE_US: AtomicU64 = AtomicU64::new(0);
+
+    if !INITIALIZED.swap(true, Ordering::Relaxed) {
+        let start_driving = std::env::var_os("VICTORY_DRIVE_MODE").is_some_and(|v| v == "1");
+        DRIVING_MODE.store(start_driving, Ordering::Relaxed);
+    }
+
+    let has = |vk: u8| keys.iter().any(|k| k.virtual_key == vk);
+    let on = |vk: u8| if has(vk) { 1.0 } else { 0.0 };
+
+    let f_down = has(b'F') || has(b'Y');
+    let f_was = F_HELD.swap(f_down, Ordering::Relaxed);
+    if f_down && !f_was {
+        let t = now();
+        let last = LAST_F_TOGGLE_US.load(Ordering::Relaxed);
+        if last == 0 || t.saturating_sub(last) >= 1_500_000 {
+            LAST_F_TOGGLE_US.store(t, Ordering::Relaxed);
+            let next = !DRIVING_MODE.load(Ordering::Relaxed);
+            DRIVING_MODE.store(next, Ordering::Relaxed);
+            tracing::info!(driving_mode = next, "WASD driving mode toggled automatically via F/Y (Enter/Exit Vehicle)");
         }
-    };
-    PadState {
-        buttons: FALLBACK_BUTTONS
-            .iter()
-            .filter(|(vk, _)| on(*vk) != 0.0)
-            .fold(0, |all, (_, bit)| all | bit),
-        left_trigger: on(b'Z'),
-        right_trigger: on(b'C'),
-        left_x: on(b'D') - on(b'A'),
-        left_y: on(b'W') - on(b'S'),
-        right_x: on(b'L') - on(b'J'),
-        right_y: on(b'I') - on(b'K'),
+    }
+
+    let g_down = has(b'G') || has(0x14);
+    let g_was = G_HELD.swap(g_down, Ordering::Relaxed);
+    if g_down && !g_was {
+        let next = !DRIVING_MODE.load(Ordering::Relaxed);
+        DRIVING_MODE.store(next, Ordering::Relaxed);
+        tracing::info!(driving_mode = next, "WASD driving mode toggled manually via G / Caps Lock");
+    }
+
+    let driving = DRIVING_MODE.load(Ordering::Relaxed);
+    let mut buttons = FALLBACK_BUTTONS
+        .iter()
+        .filter(|(vk, _)| has(*vk))
+        .fold(0, |all, (_, bit)| all | bit);
+
+    if driving {
+        if has(0x20) && !has(0x0D) {
+            buttons &= !A;
+            buttons |= RIGHT_SHOULDER;
+        }
+        if has(b'H') {
+            buttons &= !RIGHT_STICK;
+            buttons |= LEFT_STICK;
+        }
+        if has(0xA0) || has(0xA2) {
+            buttons &= !LEFT_STICK;
+        }
+        PadState {
+            buttons,
+            left_trigger: on(b'S'),
+            right_trigger: on(b'W'),
+            left_x: on(b'D') - on(b'A'),
+            left_y: on(0xA0) - on(0xA2),
+            right_x: on(b'L') - on(b'J'),
+            right_y: on(b'I') - on(b'K'),
+        }
+    } else {
+        PadState {
+            buttons,
+            left_trigger: 0.0,
+            right_trigger: 0.0,
+            left_x: on(b'D') - on(b'A'),
+            left_y: on(b'W') - on(b'S'),
+            right_x: on(b'L') - on(b'J'),
+            right_y: on(b'I') - on(b'K'),
+        }
     }
 }
 

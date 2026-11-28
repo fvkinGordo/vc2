@@ -193,7 +193,13 @@ fn text(c: &[f64; COUNTERS], ms: f64, worst: f64, cost: f64, host: &Host) -> Vec
         format!("MB UP {:.0}  TEXTURES {:.0}  BACK {:.0}", c[7] / 1e6, c[4] / 1e6, c[6] / 1e6),
         format!("RAM {:.1} GB  IN MEMORY {:.1}", gb(private), gb(working)),
         format!("VRAM {:.1}/{:.1} GB  SHARED {:.1}", gb(used), gb(budget), gb(shared)),
-        format!("THIS PANEL {:.0} US A FRAME", cost),
+        if crate::DRIVING_MODE.load(Ordering::Relaxed) {
+            let _ = cost;
+            "MODO: AUTO (WASD CONDUCE / G CAMBIA)".to_owned()
+        } else {
+            let _ = cost;
+            "MODO: A PIE (WASD CAMINA / F-G AUTO)".to_owned()
+        },
     ]
 }
 
