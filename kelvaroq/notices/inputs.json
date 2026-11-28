@@ -1,0 +1,30 @@
+{
+  "python-3.14.10-embed-amd64.zip": [
+    "https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip",
+    "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159"
+  ],
+  "python-3.14.10-embed-amd64.zip.spdx.json": [
+    "https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip.spdx.json",
+    "d448c78f5fae170303d3b022d61507155e4d30e541c32bff3a4edd2b1e8dbf47"
+  ],
+  "python-license.html": [
+    "https://docs.python.org/release/3.14.10/license.html",
+    "a264986fb67db8f5e9eb890a1e82d7983ae1059ecd2fd5eb3209edee68849d78"
+  ],
+  "capstone-5.0.7-py3-none-win_amd64.whl": [
+    "https://files.pythonhosted.org/packages/70/39/2138d890a8e827636b9de9924fbc8527fe83e38b6d26605b30ac55e30ebe/capstone-5.0.7-py3-none-win_amd64.whl",
+    "4ab8bcb7da8f221ff45926ca168ca33e76f7237d06fbf3c10780002faa2670e1"
+  ],
+  "capstone-5.0.7.tar.gz": [
+    "https://files.pythonhosted.org/packages/dd/9c/28b11f64e2425774efb21c206a6e952cfce6e3e2ef3e4b63cdae32ccd8a5/capstone-5.0.7.tar.gz",
+    "796bdd69b05fa124fc2aa2e74b9a0b3d4c4e7f3e02add5e583cf2f3bca282ede"
+  ],
+  "unicorn-2.1.4-cp37-abi3-win_amd64.whl": [
+    "https://files.pythonhosted.org/packages/70/3d/de7be9bd1addabe6d8a1369381f8a080400c349850e978689c5e18287957/unicorn-2.1.4-cp37-abi3-win_amd64.whl",
+    "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+  ],
+  "unicorn-2.1.4-upstream.tar.gz": [
+    "https://codeload.github.com/unicorn-engine/unicorn/tar.gz/8028ec436f2d9376525352dd38ed9ed6b9f6be10",
+    "9d2a2003f0307d0fc239af439654564fe6ef17b67f7c5a39b45fad4c69d6aec2"
+  ]
+}

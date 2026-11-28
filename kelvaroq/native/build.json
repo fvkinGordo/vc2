@@ -1,0 +1,264 @@
+{
+  "upstream": "https://github.com/fxceless/victory-fork.git",
+  "revision": "f85101b6095e8cf3cecf8f0647cc7f5428daa177",
+  "patched_tree": "7086a8701be1f40d33a8d28814153b0a84fee3ee",
+  "render_crate": {
+    "path": "crates/kelvaroq-render",
+    "tree": "6f398fdc0281678c8cb0ff7e8402a82e6b9113a2"
+  },
+  "patches": [
+    {
+      "name": "0000-render-crate.patch",
+      "sha256": "c16ca5f37bf9d2c2533015688c8a6ef12b762c47fd90444f679eba5bf82316de"
+    },
+    {
+      "name": "0001-frame-pacing.patch",
+      "sha256": "2c10a929464316656c6a1fd0190886aee007fe0d09716e1f4a9d35434b3b0d14"
+    },
+    {
+      "name": "0002-texture-residency.patch",
+      "sha256": "c053718d614b46ab4ed02e56694a6849955ff99a4727d68ac46d674fe8f00667"
+    },
+    {
+      "name": "0004-remap-lock.patch",
+      "sha256": "f3f26e47dd5c130373ef919201e6fa012d641a1a6719cdd75cbcb5f8515ec71d"
+    },
+    {
+      "name": "0005-heap-timing.patch",
+      "sha256": "e95becbe23a090da95005d12516051cebcdf1e81bf281b22391938cfcfd98f13"
+    },
+    {
+      "name": "0006-frame-workload.patch",
+      "sha256": "baef8e65578ed8c1703e8cac5cf9796578af4a163c264f677d13de1672d5b31c"
+    },
+    {
+      "name": "0009-shadow-compare.patch",
+      "sha256": "184db40637f78054abc959c6b2247c0212f83c586d764fd8fbcf8820dd98ee85"
+    },
+    {
+      "name": "0010-texture-invalidations.patch",
+      "sha256": "f7e6188ec0bc8240d158e38b7b8f3831f2a024db8969bc7732a348d3830b7278"
+    },
+    {
+      "name": "0012-staging-pool.patch",
+      "sha256": "9231dd2f2a19cda7a7cc9e0bf167eeb97051e5af8a2518c93107132152844636"
+    },
+    {
+      "name": "0013-submission-refresh.patch",
+      "sha256": "8c7fb91d195afe513e22e694dcc33e04989264817704811b2d32684e6c50e6cb"
+    },
+    {
+      "name": "0014-texture-no-wait.patch",
+      "sha256": "17babd832b9a6862ec531b9bf6bc3f6263c486db109ec57bfe3d1348cde8dd3b"
+    },
+    {
+      "name": "0015-texture-stage-budget.patch",
+      "sha256": "a95da75c2cdcd3b519e4b7a4a5acf1a59d95fd78d643470c0a00dd7be90109d7"
+    },
+    {
+      "name": "0016-pipeline-wait.patch",
+      "sha256": "d25772d149c7fe4b0f4dd7194d42beb3910821887e756a320bcee20dabe7bc7c"
+    },
+    {
+      "name": "0017-texture-heaps.patch",
+      "sha256": "3149496442d5a41bf5a5025f0e03d4dd2c9d28f33f81ce6fa09aa7ff1dd7a784"
+    },
+    {
+      "name": "0018-persistent-views.patch",
+      "sha256": "d2e25968ae67c19f8868be8a935af0db579bf2ba607a6e0900295167b18d5cb0"
+    },
+    {
+      "name": "0019-page-mapping-runs.patch",
+      "sha256": "7ba0763db3ae49cb702df65f23c8dffa8445c81a19fae856d74ae93d2dffc9d1"
+    },
+    {
+      "name": "0020-indirect-budget-test.patch",
+      "sha256": "f2a99b8192b0dac43679a7ba5bcf99f1ca681eeb6840be979bb3314d3a433c59"
+    },
+    {
+      "name": "0021-submit-queue-lifetime.patch",
+      "sha256": "b079b8fff4c18f47ef1d171688a6375b135d580c6b62bee3560e50e94c6d8e87"
+    },
+    {
+      "name": "0022-gpu-upload-inputs.patch",
+      "sha256": "ae71c24c5d612133a5f600dc7fd7dbdb040d56d3fd5253c87eafb9ac87906d75"
+    },
+    {
+      "name": "0023-compare-result-reuse.patch",
+      "sha256": "4dd690cdc568883106656fdf8772caa6ab5fca9e63b1eed47ceda9ae744e2b2e"
+    },
+    {
+      "name": "0024-gpu-constant-fills.patch",
+      "sha256": "c8a08f2b58a8dd1150c40f3fcccb67264a309370be9f0d385f6a55e1fbe8d877"
+    },
+    {
+      "name": "0025-physical-scatter-runs.patch",
+      "sha256": "d440b927292b66c79937376d5a6223cc6a6d947ab3fc4597c78e093ed1cec5dd"
+    },
+    {
+      "name": "0026-pipeline-warm-list.patch",
+      "sha256": "3af5af61c41ba8e7eea91740f594d8fe589a447fb7498b65343f6325d35b1dbc"
+    },
+    {
+      "name": "0027-coherent-texture-refresh.patch",
+      "sha256": "90706dab3631ab3c9b82de110826de79b6beb783cb616875385f389c30bd13c3"
+    },
+    {
+      "name": "0028-small-readonly-card.patch",
+      "sha256": "5aeb2afbe3d1a56045a902f1046a15b22a01feaf41e3c26566c582543c8317a5"
+    },
+    {
+      "name": "0029-descriptor-record-sync.patch",
+      "sha256": "4ad0752617964480a614a28f86987f2bf5d20347680b333607a12c9fe04d1eb4"
+    },
+    {
+      "name": "0030-scoped-card-barriers.patch",
+      "sha256": "88cdc4676972160780d97563b17f4767d071631f9c9fc4087da3c4ffc8b0e1ce"
+    },
+    {
+      "name": "0031-translated-root-state.patch",
+      "sha256": "65ed98115eb736233ad18f8ed9dd8020a4eb87083f7d30a62e275e7223c10cbc"
+    },
+    {
+      "name": "0032-contiguous-readback-copies.patch",
+      "sha256": "d0be5d26515359c4928aec18c0893ce510bdf02db184d443aed7c0b72844487e"
+    },
+    {
+      "name": "0033-empty-wave-mask.patch",
+      "sha256": "16c4400b4028097b389b68c913362638596904f254977af3acf44c69054f094b"
+    },
+    {
+      "name": "0034-scatter-page-lifetime.patch",
+      "sha256": "f3faf4f5c5fc511a834d89924b27ea2eef5abc450ab371fc7bd0619668eb1ec0"
+    },
+    {
+      "name": "0035-copy-queue-budget.patch",
+      "sha256": "8cb0ef1bcda8987f62e3caa5d5a44dd9d0b9c0a061f7b3b50f473d4c910d09e9"
+    },
+    {
+      "name": "0036-asynchronous-queue-waits.patch",
+      "sha256": "b8ff553d369c23e6d89a6aba77b4f3eb4f2b609a4c209971a8e1e2ce67678966"
+    },
+    {
+      "name": "0037-texture-remap-ranges.patch",
+      "sha256": "2c03c393ef04b24574557f6a4d26966a26907e2cc7f54bf50c74e1b32d9bc83e"
+    },
+    {
+      "name": "0038-direct-constants.patch",
+      "sha256": "7913b87163f645f77355cebc5e2c892c190201f314616612a3d4577a76d3c572"
+    },
+    {
+      "name": "0039-rebar-copies.patch",
+      "sha256": "c716427489f6b33fa83f84bc2c5fa54a7338972118cdaa5ce1c31f671b60ed92"
+    },
+    {
+      "name": "0040-async-submit-defaults.patch",
+      "sha256": "de65546be3e60e24edbce3642ce64bd7261120f7905ddecc4342df6135bb8c66"
+    },
+    {
+      "name": "0041-mesh-launch-wide-hash.patch",
+      "sha256": "ca3919b3481164a5df0f2579eb3ec407d85d5970dc0ec6e271f2e7746c2877fc"
+    },
+    {
+      "name": "0042-clamp-merge-counters.patch",
+      "sha256": "70810d4b2d557ca801fb9e0fee1fcf14307bc6994bf6dd2f2d2319572fab59ff"
+    },
+    {
+      "name": "0043-window-name.patch",
+      "sha256": "72fb77fd43292d45ea5520baa6a9693ddf2b7af38616f2995c785c2fec3dbb7f"
+    },
+    {
+      "name": "0044-copy-plain.patch",
+      "sha256": "0efefc06501944d5d6aa29bcad4b6b7e6e764c3a3b32627c217083f95cb69fea"
+    },
+    {
+      "name": "0045-watch-reservation.patch",
+      "sha256": "24ff643d6dff7ee49ef311c21f37374563b02026684332cf313fa13355716e32"
+    },
+    {
+      "name": "0046-async-present-frame-waits.patch",
+      "sha256": "929ee89059a6e9c912b48be01d067aeaf0d88ac432c4bcd06fca25d9307e4124"
+    },
+    {
+      "name": "0047-signature-order-lane-masks.patch",
+      "sha256": "57abe7f6615dda2a70b1b67954eb4db304114d3a49bf0848dae28313906a9fd8"
+    },
+    {
+      "name": "0048-async-present-default.patch",
+      "sha256": "9e586670ea681902188b6f7f81786b77e85ce914554d8042bdff7ff6d43fd886"
+    },
+    {
+      "name": "0049-xcl-fixes.patch",
+      "sha256": "11bc63f0d0a71a5352728971d3371275dce65f55484e27c9b762b26f813f6a8a"
+    },
+    {
+      "name": "0050-standins.patch",
+      "sha256": "407d613cec82a32e2391b4e3b1daa9c69d3465c7d77d181ee73a7bab76d52477"
+    },
+    {
+      "name": "0051-indirect.patch",
+      "sha256": "4c5f03ba700fecb019aaa2c8f0f97bd20e4e4ac540d80b84109b297eb1b42872"
+    },
+    {
+      "name": "0052-wave64.patch",
+      "sha256": "d68e7262c06c2042bc3342e927d5a91e6fa3d71671bfba7681163f5151f343b5"
+    },
+    {
+      "name": "0053-submit.patch",
+      "sha256": "b4a55cb44ce5464aa0ff7a4c83573c1c5eb2632714afd5b59f71e46f12417fc6"
+    },
+    {
+      "name": "0054-textures.patch",
+      "sha256": "e5d90ddf3900d8e90225106eb0047ce8afc6c45d7c425fca080a0df938d9d02a"
+    },
+    {
+      "name": "0055-descriptors.patch",
+      "sha256": "7952f11a6b95e2fab8f1b8d75d5f5373e44ee5576ed0bb61b69071ed2fd87828"
+    },
+    {
+      "name": "0056-raytracing.patch",
+      "sha256": "4811134467a9cbbbb779e786de641e224da2c9b366970e9884aabcb1da256e03"
+    },
+    {
+      "name": "0057-relay.patch",
+      "sha256": "c5e4fcdb55422dff65f7470176d51fe4a53a0deb5041fc43a4e9849fabb842fe"
+    },
+    {
+      "name": "0058-insn-clean.patch",
+      "sha256": "0874a0e835978cd810d2a9c30ea6c66f5e207bc0d53e3fa3a2b2330b331781f0"
+    },
+    {
+      "name": "0059-preload.patch",
+      "sha256": "cff2a2c51dc9c3e84ffa94f9bfcb292433f07a9a114b2c567a4190246459bc31"
+    },
+    {
+      "name": "0060-victory-port.patch",
+      "sha256": "b50edf456fdd0ceacad1b8b2c88292ffa0e95bcb4f471579a66ec464f84e9c16"
+    },
+    {
+      "name": "0061-no-draw.patch",
+      "sha256": "a143713a968f8449600a5b79f662de51630740043e36c0d9cb6a9a71cc0b0bb4"
+    },
+    {
+      "name": "0062-remap.patch",
+      "sha256": "7ee69c0d37260268e10dbcf88309b404c8bb90d60d272ee5959356a46dbf7b45"
+    },
+    {
+      "name": "0063-uma.patch",
+      "sha256": "8bb211c9943a47f7148722d41c2064f3e146eac1c0dc8ed87cec6bfa748b09d5"
+    },
+    {
+      "name": "0064-monitor.patch",
+      "sha256": "b4e6a012c426eb70cd2d243eee4f9e086b4a99c37e161d16c358c8203bb44e1b"
+    }
+  ],
+  "rust": "1.98.1",
+  "platform": "x86_64-pc-windows-msvc",
+  "profile": "release",
+  "cargo_lock_sha256": "f5d236927a81ec81e2e269e070571d2e6f2a4a4a291b4460e59bcd1613eed58f",
+  "sha256": {
+    "kelvaroq-engine.exe": "1b3efe68185bd2dc8c7bf36fa8c087c6459dacb09dc61db4881970c9c84d6eae",
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "source.zip": "521cb626ce57872eddc181f53a79757f8712d87d5ab1168956a61d147f12599b"
+  }
+}

@@ -1,0 +1,4 @@
+Kelvaroq is free software under the GNU General Public License, version 3 or later (LICENSE.txt); its reference CPU module (runtime/kelvaroq_reference) is under version 2 or later (runtime/kelvaroq_reference/LICENSE).
+Native play uses VIctory and victory-fork (both GPL-3.0-or-later) with Kelvaroq rendering code. See notices/native/LICENSE, native/build.json and sources/native.zip.
+The reference CPU uses CPython 3.14.10 (runtime/LICENSE.txt and notices/python), Capstone 5.0.7 (notices/capstone), and Unicorn Engine 2.1.4 (notices/unicorn). Unicorn's upstream engine is licensed under the GNU General Public License version 2. The complete upstream source tree for that release accompanies this package under sources/.
+Notices for the Rust crates and standard library are under notices/rust. Upstream download locations and SHA-256 digests are in inputs.json.

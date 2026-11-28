@@ -1,0 +1,7 @@
+# Root .gitignore for vc2
+*.pdb
+*.log
+Thumbs.db
+.DS_Store
+.vs/
+.idea/
